@@ -35,7 +35,7 @@ class TestBooksCollector:
 
         collector.add_new_book(name) 
         # проверяем, что доабавляются кникг с длиной наименования от 1 до 40 символов  
-        # словарь books_rating, который нам возвращает метод get_books_rating, имеет ождидаемую длину (result))
+        # словарь books_rating, который нам возвращает метод get_books_rating, имеет ожидаемую длину (result))
         assert len(collector.books_genre) == result
 
 
@@ -94,3 +94,8 @@ class TestBooksCollector:
         collector_3_books.add_book_in_favorites('Супербестселлер')
         collector_3_books.delete_book_from_favorites('Супербестселлер')
         assert collector_3_books.get_list_of_favorites_books() == []
+
+    def test_get_list_of_favorites_books(self, collector_3_books):
+            collector_3_books.add_book_in_favorites('Супербестселлер')
+            collector_3_books.add_book_in_favorites('Гордость и предубеждение и зомби')  
+            assert collector_3_books.get_list_of_favorites_books() == ['Супербестселлер', 'Гордость и предубеждение и зомби']
